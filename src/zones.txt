@@ -11,5 +11,5 @@ lgthinq.com # ZONE: ThinQ umbrella
 lgtviot.com # ZONE: IoT umbrella
 nextlgsdp.com # ZONE: SDP umbrella
 lgunifiedsmart.com # ZONE: smart-family umbrella | DNS snapshot 2026-09-12: apex NXDOMAIN on Google+Cloudflare DoH. This does not prove all descendants are gone; retained anchor, current reachability and blocking impact unknown.
-lgsmartplatform.com # ZONE: smart-platform telemetry umbrella — de.emp.lgsmartplatform.com observed; regional siblings otherwise uncovered
+lgsmartplatform.com # ZONE: mixed-use smart-platform umbrella; de.emp.lgsmartplatform.com observed. Firmware names billing (ebp2) and web app redirect hosts (#45); blocking descendants may affect purchases or app redirects. No contact or blocking test reported for these hosts.
 lgtvcommon.com # ZONE: common-services umbrella — G1 AGH whole-zone blocking since 2026-09-09 reported no breakage in that audit; hagezi umbrella 2026-09 and Level1Techs #255178 (wendell, 2026-09-05) are attributed supporting decisions, not universal compatibility proof
