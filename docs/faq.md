@@ -1,25 +1,42 @@
 # FAQ
 
-Start with the [project overview](overview.md) for the canonical tier, compatibility and format-scope tables; use the [install guide](install.md) for setup and [CONTRIBUTING](../CONTRIBUTING.md) for evidence requirements.
+For setup, see the [install guide](install.md). For what each tier blocks,
+see the [project overview](overview.md).
+
+## Table of contents
+
+**Getting started**
+
+- [Choose SAFE or STRICT](#which-tier-should-i-use)
+- [List formats and matching scope](overview.md#format-scope)
+- [Coverage outside Germany](#im-not-in-germany--do-the-lists-still-work-for-me)
+
+**Troubleshooting**
+
+- [Netflix and other streaming apps](#will-this-break-netflix--prime--hbo--youtube)
+- [TV reports no internet with STRICT](#the-tv-says-it-is-offline-with-strict-enabled)
+- [AirPlay fails after the pairing code](#airplay-says-unable-to-connect-after-the-pairing-code)
+- [Keep the LG Content Store working with STRICT](#i-want-strict-but-keep-the-lg-content-store)
+- [Clock and HTTPS failures after power loss](#homebrew-channel--https-apps-fail-after-power-loss-or-cold-boot)
+- [TV bypasses Pi-hole or AdGuard](#my-tv-ignores-my-pi-hole--adguard-why)
+
+**Advanced setup and reporting**
+
+- [IPv6 bypass](#can-ipv6-bypass-my-blocklist)
+- [DNS-egress hook: resolver selection](#how-does-the-dns-egress-hook-pick-its-resolver_ip)
+- [Exceptions with hosts-format lists](#do-exceptions-work-with-the-hosts-format-lists)
+- [Why SAFE doesn't block all of `lge.com`](#why-doesnt-safe-block-all-of-lgecom-instead-of-individual-hosts)
+- [LAN discovery and `in-addr.arpa`](#why-arent-in-addrarpa--lan-discovery-queries-blocked)
+- [Report a missing domain or false positive](#why-is-a-domain-missing--how-do-i-report-a-false-positive)
 
 ## Which tier should I use?
 
 - **SAFE** — lower-disruption ad/ACR/telemetry coverage; intended to preserve features, not universally compatible. Includes explicit historical exceptions.
 - **STRICT** — SAFE plus feature-affecting services, weak/inferred candidates and anchors. Accept functional loss and broader collateral risk; it does not guarantee silence. See [scoped compatibility](overview.md#compatibility) before choosing.
 
-Root is only required for the `/etc/hosts` install path on the TV itself. DNS-level blocking never needs root.
-
-Current dnsmasq snippets use `address=/name/#` for null A (`0.0.0.0`) and
-AAAA (`::`) answers for each name and its descendants. Membership and
-matching scope are unchanged; hosts output remains IPv4-only.
-Older downloaded `address=/name/0.0.0.0` snippets retain the IPv4 limitation:
-replace and reload them. Use a build accepting `#`, documented in the
-[official manual](https://dnsmasq.org/docs/dnsmasq-man.html), and run
-`dnsmasq --test` on staged configuration before replacing live router
-configuration; follow the [install steps](install.md#dnsmasq).
-Previously escaping features may now be blocked. Dual-stack answers do
-not solve IPv6 DNS-transport bypass or DoH, and the diagnostic scripts
-remain A-only.
+Root is only required for the `/etc/hosts` install path on the TV itself.
+DNS-level blocking never needs root. If you use dnsmasq, see the
+[installation and upgrade notes](install.md#dnsmasq).
 
 ## Will this break Netflix / Prime / HBO / YouTube?
 
