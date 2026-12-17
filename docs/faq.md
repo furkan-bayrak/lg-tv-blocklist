@@ -27,6 +27,24 @@ They worked in the historical German G1 app audit, not a test of today's enlarge
 
 Disney+ and other untested apps remain unverified; separate infrastructure alone does not prove compatibility.
 
+## The TV says it is offline with STRICT enabled
+
+If webOS shows **“No signal on Server”** or an app says **“No Internet
+Connection”** while other apps still work, check whether your resolver
+blocked `lgtvonline.lge.com`. [Glasshouse device research](https://github.com/rorygallagher2024/glasshouse/blob/main/docs/development/TV-RESEARCH.md#airplay-and-the-connman-probe-oled65c68la-webos-11)
+identifies it as the webOS IPv4 connectivity check on one model. In an
+[independent Moonfin report](https://github.com/Moonfin-Client/Smart-TV/issues/402)
+on an OLED65C5PUA (webOS 25), webOS reported the TV offline and Moonfin
+refused to connect even though other apps still worked. That is not proof
+that the TV lost internet access or that this hostname caused the Netflix
+playback error in [#21](https://github.com/furkan-bayrak/lg-tv-blocklist/issues/21).
+
+If the TV's query log shows the hostname is blocked, temporarily allow just
+`lgtvonline.lge.com` for the TV, leaving the rest of STRICT enabled. In
+Pi-hole, use an exact allowlist entry. Confirm that the query is no longer
+blocked, then retest the TV's network status and the affected app. Do not
+allow the whole `lge.com` zone. Remove the exception if it doesn't help.
+
 ## AirPlay says "Unable to Connect" after the pairing code
 
 **Reported with STRICT:** the first AirPlay pairing after power-on can fail
@@ -117,9 +135,11 @@ STRICT blocks whole zones (`||lge.com^`, `||lgeapi.com^`, `||nextlgsdp.com^`, ..
 # Thumbnails: whitelist the EXACT lgappstv.com host from your log — never the
 # lgappstv.com umbrella (it also carries ad.lgappstv.com, an ad host):
 # @@||<exact-host>.lgappstv.com^
-# Unblock only if the TV shows offline / "no internet" UI quirks:
-# @@||lgtvonline.lge.com^
 ```
+
+If webOS itself says the TV is offline, see the
+[connectivity check](#the-tv-says-it-is-offline-with-strict-enabled) before
+adding store exceptions.
 
 **Region prefixes:** the `de.` hosts above are what the German G1 audit saw — if your TV is in another region, swap `de.` for your prefix (`fr.`, `uk.`, `us.`, …) and confirm the exact hostnames against your query log. The blocked zones themselves are region-agnostic in the adblock lists (`||lgeapi.com^` also covers `fr.lgeapi.com`), so only the exceptions need adjusting.
 
