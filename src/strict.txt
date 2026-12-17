@@ -21,7 +21,7 @@ lss.lgthinq.com # STRICT: ThinQ cloud sync backend
 eic-op-lss.lgthinq.com # STRICT: ThinQ operations telemetry
 bss.lgechannel.com # STRICT: LG Channels (FAST) backend — feature kill intended | DNS snapshot 2026-09-12: NXDOMAIN on Google+Cloudflare DoH; retained historical record, current reachability and blocking impact unknown.
 lgechannel.com # STRICT: LG Channels apex — feature kill intended | DNS snapshot 2026-09-12: NXDOMAIN on Google+Cloudflare DoH; descendants and current reachability not established.
-lgtvonline.lge.com # STRICT: weak — post-boot only, function unproven
+lgtvonline.lge.com # STRICT: webOS ConnMan IPv4 connectivity check, documented on OLED65C68LA by Glasshouse (https://github.com/rorygallagher2024/glasshouse/blob/main/docs/development/TV-RESEARCH.md#airplay-and-the-connman-probe-oled65c68la-webos-11); blocking can make webOS report offline even when the network is reachable (Moonfin issue #402).
 am.lge.com # STRICT: weak — observed, function unproven
 ig.lge.com # STRICT: weak — observed, function unproven | DNS snapshot 2026-09-12: NXDOMAIN on Google+Cloudflare DoH; retained, current status and blocking impact unknown.
 service.lgtvcommon.com # STRICT: weak — common-services endpoint, store interplay unproven | DNS snapshot 2026-09-12: NXDOMAIN on Google+Cloudflare DoH (A/AAAA/CNAME); cluster siblings below are candidates, not device-established migration. Current status unknown.
